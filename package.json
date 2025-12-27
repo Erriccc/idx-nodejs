@@ -1,20 +1,48 @@
 {
-  "name": "node-express-api",
-  "description": "Simple api sample in Node",
+  "name": "claude-speech-mcp",
+  "description": "MCP server for speech-to-speech interaction with Claude Code",
   "version": "1.0.0",
   "private": true,
   "main": "index.js",
   "type": "module",
+  "bin": {
+    "claude-speech": "./bin/cli.js",
+    "claude-speech-mcp": "./src/mcp-server.js"
+  },
   "scripts": {
     "dev": "nodemon index.js",
-    "start": "node index.js"
+    "start": "node index.js",
+    "mcp": "node src/mcp-server.js",
+    "speech": "node bin/cli.js",
+    "test": "node --test"
   },
-  "author": "Google LLC",
+  "author": "Claude Speech MCP",
   "license": "Apache-2.0",
   "dependencies": {
-    "express": "^4.17.1"
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.17.1",
+    "mic": "^2.1.2",
+    "node-record-lpcm16": "^1.0.1",
+    "openai": "^4.73.0",
+    "play-sound": "^1.1.6",
+    "readline": "^1.3.0",
+    "say": "^0.16.0",
+    "speaker": "^0.5.5",
+    "wav": "^1.0.2"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
-  }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "claude",
+    "speech",
+    "mcp",
+    "voice",
+    "terminal",
+    "anthropic"
+  ]
 }
